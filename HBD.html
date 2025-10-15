@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Selamat Ulang Tahun Hanifah 🎉</title>
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: "Poppins", sans-serif;
+    background: linear-gradient(135deg, #fff3f8, #ffe6fa);
+    color: #5c3b8a;
+  }
+
+  .center {
+    text-align: center;
+    padding: 30px 20px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+  }
+
+  .hidden { display: none; }
+
+  .fade { animation: fadeIn 1s ease forwards; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  .gift {
+    width: 140px;
+    cursor: pointer;
+    animation: float 3s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  .photo {
+    width: 60%;
+    max-width: 230px;
+    border-radius: 18px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    margin-top: 15px;
+  }
+
+  h2 { margin-top: 20px; font-size: 1.3em; }
+  p { font-size: 1em; line-height: 1.6em; max-width: 90%; }
+
+  button {
+    margin-top: 25px;
+    background-color: #ffb6d9;
+    border: none;
+    color: white;
+    padding: 10px 22px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 15px;
+    transition: background 0.3s ease;
+  }
+  button:hover { background-color: #ff94c8; }
+
+  .video {
+    width: 90%;
+    max-width: 340px;
+    border-radius: 15px;
+    margin-top: 20px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  }
+
+  .balloon {
+    position: fixed;
+    bottom: -150px;
+    width: 40px;
+    height: 60px;
+    border-radius: 50%;
+    opacity: 0.6;
+    animation: rise 8s linear infinite;
+    z-index: -1;
+  }
+
+  @keyframes rise {
+    from { transform: translateY(0) rotate(0); }
+    to { transform: translateY(-120vh) rotate(360deg); }
+  }
+</style>
+</head>
+<body>
+
+<!-- 🔊 Tambahkan elemen musik -->
+<audio id="music" src="3.mp3" loop></audio>
+
+<!-- SLIDE 1 -->
+<div id="slide1" class="center fade">
+  <img src="https://cdn-icons-png.flaticon.com/512/763/763704.png" class="gift" id="giftBtn" alt="Gift">
+  <p style="margin-top:15px;color:#8a5ebd;">Klik kadonya ya 🎁</p>
+</div>
+
+<!-- SLIDE 2 -->
+<div id="slide2" class="center hidden">
+  <img src="2.jpg" alt="Foto Hanifah" class="photo">
+  <h2>Selamat Ulang Tahun ke-22, Hanifah 🎂</h2>
+  <p>
+    Di usia yang baru ini, semoga setiap harimu semakin indah dan penuh warna.  
+    Teruslah tersenyum, karena senyummu menularkan bahagia ke sekitarmu.  
+    Semoga mimpi-mimpimu semakin dekat dan langkahmu selalu diberkati 💕✨  
+    Terima kasih sudah jadi sosok yang tulus dan menginspirasi.
+  </p>
+  <button id="nextBtn">Lihat Video 🎥</button>
+</div>
+
+<!-- SLIDE 3 -->
+<div id="slide3" class="center hidden" style="padding-bottom:80px;">
+  <h2>🎉 Untuk Hanifah yang Penuh Cahaya ✨</h2>
+  <video controls class="video">
+    <source src="1.mp4" type="video/mp4">
+    Browser kamu tidak mendukung video.
+  </video>
+  <p>Semoga setiap langkahmu ke depan selalu ditemani tawa dan cinta yang hangat 💖</p>
+  <button id="restartBtn">Ulang Lagi 🔁</button>
+</div>
+
+<script>
+const slide1 = document.getElementById("slide1");
+const slide2 = document.getElementById("slide2");
+const slide3 = document.getElementById("slide3");
+const gift = document.getElementById("giftBtn");
+const nextBtn = document.getElementById("nextBtn");
+const restartBtn = document.getElementById("restartBtn");
+const music = document.getElementById("music");
+
+// Klik kado ke slide 2 + mulai musik
+gift.addEventListener("click", () => {
+  music.play();
+  slide1.classList.add("hidden");
+  slide2.classList.remove("hidden");
+  slide2.classList.add("fade");
+  window.scrollTo(0, 0);
+});
+
+// Klik tombol ke slide 3
+nextBtn.addEventListener("click", () => {
+  slide2.classList.add("hidden");
+  slide3.classList.remove("hidden");
+  slide3.classList.add("fade");
+  window.scrollTo(0, 0);
+  music.pause();
+
+  // munculkan balon lembut
+  for (let i = 0; i < 15; i++) {
+    let b = document.createElement("div");
+    b.classList.add("balloon");
+    b.style.left = Math.random() * 100 + "vw";
+    b.style.background = `hsl(${Math.random() * 360}, 70%, 80%)`;
+    b.style.animationDuration = 5 + Math.random() * 5 + "s";
+    document.body.appendChild(b);
+  }
+});
+
+// Ulang lagi ke awal
+restartBtn.addEventListener("click", () => {
+  slide3.classList.add("hidden");
+  slide1.classList.remove("hidden");
+  slide1.classList.add("fade");
+  music.pause();
+  music.currentTime = 0;
+  window.scrollTo(0, 0);
+});
+</script>
+
+</body>
+</html>
